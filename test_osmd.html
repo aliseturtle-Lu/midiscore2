@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OSMD Test</title>
+    <script src="opensheetmusicdisplay.min.js"></script>
+    <style>
+        #container { width: 100%; height: 600px; border: 1px solid #ccc; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>OSMD Test</h1>
+    <div id="status"></div>
+    <div id="container"></div>
+    <pre id="log"></pre>
+
+    <script>
+        const logEl = document.getElementById('log');
+        const statusEl = document.getElementById('status');
+        const container = document.getElementById('container');
+
+        function log(msg) {
+            console.log(msg);
+            logEl.textContent += msg + '\n';
+        }
+
+        async function loadXml() {
+            try {
+                log('Fetching debug_output.xml...');
+                const resp = await fetch('/tmp/debug_output.xml');
+                const xml = await resp.text();
+                log(`Fetched XML, length: ${xml.length}`);
+
+                log('Creating OSMD instance...');
+                const OSMD = window.opensheetmusicdisplay;
+                if (!OSMD || !OSMD.OpenSheetMusicDisplay) {
+                    throw new Error('OSMD not loaded');
+                }
+
+                const osmd = new OSMD.OpenSheetMusicDisplay(container, {
+                    autoResize: true,
+                    backend: 'svg',
+                    drawTitle: false,
+                    drawComposer: false,
+                });
+
+                log('Loading MusicXML...');
+                await osmd.load(xml);
+                log('Renderering...');
+                await osmd.render();
+                log('Done rendering!');
+
+                statusEl.textContent = 'SUCCESS';
+                statusEl.style.color = 'green';
+
+            } catch (e) {
+                log(`ERROR: ${e.message}`);
+                log(`Stack: ${e.stack}`);
+                statusEl.textContent = 'ERROR: ' + e.message;
+                statusEl.className = 'error';
+            }
+        }
+
+        loadXml();
+    </script>
+</body>
+</html>

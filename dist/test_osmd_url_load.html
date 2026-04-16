@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OSMD URL Load Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.9.7/build/opensheetmusicdisplay.min.js"></script>
+</head>
+<body>
+    <h1>OSMD URL Load Test</h1>
+    <div id="container" style="width: 100%; height: 400px;"></div>
+    <pre id="result"></pre>
+
+    <script>
+        const container = document.getElementById('container');
+        const result = document.getElementById('result');
+
+        function log(msg) {
+            console.log(msg);
+            result.textContent += msg + '\n';
+        }
+
+        async function test() {
+            try {
+                log('Creating OSMD...');
+                const osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(container, {
+                    autoResize: true,
+                    backend: 'svg',
+                });
+
+                // Try loading from URL
+                log('Loading from URL...');
+                await osmd.load('https://opensheetmusicdisplay.github.io/demo/test.test');
+                log('Loaded!');
+                
+                log('Rendering...');
+                await osmd.render();
+                log('SUCCESS!');
+                
+            } catch (e) {
+                log('ERROR: ' + e.message);
+            }
+        }
+
+        test();
+    </script>
+</body>
+</html>

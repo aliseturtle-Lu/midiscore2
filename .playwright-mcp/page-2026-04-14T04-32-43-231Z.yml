@@ -1,0 +1,5 @@
+- generic [ref=e1]:
+  - heading "OSMD Test" [level=1] [ref=e2]
+  - button "Load Minimal XML" [active] [ref=e3]
+  - button "Load Conan XML" [ref=e4]
+  - generic [ref=e6]: "Loading: /test_minimal.xml ERROR: OpenSheetMusicDisplay is not defined"

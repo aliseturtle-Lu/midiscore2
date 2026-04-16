@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>OSMD Test - Official Hello World</title>
+  <script src="https://unpkg.com/opensheetmusicdisplay@1.9.7/build/opensheetmusicdisplay.min.js"></script>
+</head>
+<body>
+  <div id="container" style="width:800px;height:600px;border:1px solid #ccc;"></div>
+  <script>
+    console.log('window.opensheetmusicdisplay:', typeof window.opensheetmusicdisplay);
+
+    // Official MusicXML "Hello World" from W3C
+    const helloWorldXml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/DTD/partwise.dtd">
+<score-partwise version="4.0">
+  <part-list>
+    <score-part id="P1">
+      <part-name>Music</part-name>
+    </score-part>
+  </part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes>
+        <divisions>1</divisions>
+        <key>
+          <fifths>0</fifths>
+        </key>
+        <time>
+          <beats>4</beats>
+          <beat-type>4</beat-type>
+        </time>
+        <clef>
+          <sign>G</sign>
+          <line>2</line>
+        </clef>
+      </attributes>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>whole</type>
+      </note>
+    </measure>
+  </part>
+</score-partwise>`;
+
+    try {
+      const container = document.getElementById('container');
+      const osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(container, {
+        backend: 'svg',
+        autoResize: false,
+      });
+      console.log('OSMD instance created');
+      console.log('Loading XML length:', helloWorldXml.length);
+
+      osmd.load(helloWorldXml).then(() => {
+        console.log('Loaded successfully');
+        osmd.render();
+        console.log('Rendered successfully');
+        document.body.innerHTML += '<p style="color:green">SUCCESS! Check the container for sheet music.</p>';
+      }).catch(e => {
+        console.error('Load error:', e);
+        document.body.innerHTML += '<p style="color:red">Load error: ' + e.message + '</p>';
+      });
+    } catch(e) {
+      console.error('Error:', e);
+      document.body.innerHTML += '<p style="color:red">Error: ' + e.message + '</p>';
+    }
+  </script>
+</body>
+</html>

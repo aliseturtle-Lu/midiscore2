@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/DTD/partwise.dtd">
+<score-partwise version="4.0">
+  <work><work-title>MIDI Conversion</work-title></work>
+  <identification><creator type="composer">MIDI Converter</creator></identification>
+  <part-list><score-part id="P1" /></part-list>
+  <parts>
+    <part id="P1">
+      <measure number="1">
+        <attributes>
+          <divisions>480</divisions>
+          <key><fifths>0</fifths><mode>major</mode></key>
+          <time><beats>4</beats><beat-type>4</beat-type></time>
+          <clef><sign>G</sign><line>2</line></clef>
+        </attributes>
+        <note>
+          <pitch><step>D</step><alter>0</alter><octave>2</octave></pitch>
+          <duration>120</duration>
+          <type>16th</type>
+        </note>
+      </measure>
+    </part>
+  </parts>
+</score-partwise>

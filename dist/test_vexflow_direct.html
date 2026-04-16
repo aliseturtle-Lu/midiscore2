@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VexFlow Direct Test</title>
+</head>
+<body>
+    <h1>VexFlow Direct Test</h1>
+    <pre id="result"></pre>
+    <script src="https://cdn.jsdelivr.net/npm/vexflow@1.2.93/releases/vexflow-min.js"></script>
+    <script>
+        const result = document.getElementById('result');
+        function log(msg) {
+            console.log(msg);
+            result.textContent += msg + '\n';
+        }
+        
+        log('Vex object: ' + typeof window.Vex);
+        log('VexFlow object: ' + typeof window.VexFlow);
+        
+        const vf = window.Vex || window.VexFlow;
+        if (vf) {
+            log('Keys (first 30): ' + Object.keys(vf).slice(0, 30).join(', '));
+            log('Flow exists: ' + (vf.Flow ? 'yes' : 'no'));
+            log('Stave exists: ' + (vf.Stave ? 'yes' : 'no'));
+            log('Renderer exists: ' + (vf.Renderer ? 'yes' : 'no'));
+        }
+    </script>
+</body>
+</html>

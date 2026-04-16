@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OSMD No DTD Test</title>
+    <script src="opensheetmusicdisplay.min.js"></script>
+</head>
+<body>
+    <h1>OSMD No DTD Test</h1>
+    <div id="container" style="width: 100%; height: 400px;"></div>
+    <pre id="result"></pre>
+
+    <script>
+        const container = document.getElementById('container');
+        const result = document.getElementById('result');
+
+        function log(msg) {
+            console.log(msg);
+            result.textContent += msg + '\n';
+        }
+
+        async function test() {
+            try {
+                log('Creating OSMD instance...');
+                const osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay(container, {
+                    autoResize: true,
+                    backend: 'svg',
+                });
+
+                log('Fetching XML...');
+                const resp = await fetch('/test_no_dtd.xml');
+                const xml = await resp.text();
+                log(`Fetched XML: ${xml.length} chars`);
+
+                log('Loading XML...');
+                await osmd.load(xml);
+                log('XML loaded');
+
+                log('Rendering...');
+                await osmd.render();
+                log('Rendered!');
+
+                log('SUCCESS');
+            } catch (e) {
+                log('ERROR: ' + e.message);
+            }
+        }
+
+        test();
+    </script>
+</body>
+</html>

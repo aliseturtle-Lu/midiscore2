@@ -1,0 +1,5 @@
+- generic [ref=e3]:
+  - heading "MIDI Sheet Music Viewer" [level=1] [ref=e4]
+  - generic [ref=e5]:
+    - paragraph [ref=e6]: Drag & drop MIDI file here
+    - button "Load Test XML" [ref=e7]

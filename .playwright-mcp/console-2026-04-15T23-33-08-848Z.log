@@ -1,0 +1,14 @@
+[     138ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4173/favicon.ico:0
+[   41675ms] [LOG] [App] Starting MIDI conversion for: 3 STAR--Flowing Plum in Snow(The Chinese Jingle bell).mid size: 2237 @ http://localhost:4173/assets/index-04csxV_L.js:47
+[   41675ms] [LOG] [App] ArrayBuffer size: 2237 @ http://localhost:4173/assets/index-04csxV_L.js:47
+[   41680ms] [LOG] [App] Conversion complete, XML length: 62932 @ http://localhost:4173/assets/index-04csxV_L.js:47
+[   41681ms] [LOG] [ScoreRenderer] Creating OSMD instance... @ http://localhost:4173/assets/index-04csxV_L.js:47
+[   41683ms] [LOG] [ScoreRenderer] OSMD instance created: true @ http://localhost:4173/assets/index-04csxV_L.js:47
+[   41683ms] [LOG] [ScoreRenderer] Received musicXml length: 62932 @ http://localhost:4173/assets/index-04csxV_L.js:47
+[   41684ms] [LOG] [ScoreRenderer] musicXml preview: <?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/DTD/partwise.dtd">
+<score-partwise version="4.0">
+  <work><work-title>MIDI Conversion</work-title></work>
+  <identification><creator type="composer">MIDI Conv @ http://localhost:4173/assets/index-04csxV_L.js:47
+[   41718ms] [LOG] [ScoreRenderer] OSMD load successful @ http://localhost:4173/assets/index-04csxV_L.js:47
+[   41891ms] [LOG] [ScoreRenderer] OSMD render successful @ http://localhost:4173/assets/index-04csxV_L.js:47

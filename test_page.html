@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>OSMD Test</title>
+  <script src="https://unpkg.com/opensheetmusicdisplay@1.9.7/build/opensheetmusicdisplay.min.js"></script>
+</head>
+<body>
+  <h1>OSMD Test</h1>
+  <button id="loadMinimal">Load Minimal XML</button>
+  <button id="loadConan">Load Conan XML</button>
+  <div id="container" style="width:100%;height:80vh;border:1px solid #ccc"></div>
+  <pre id="log"></pre>
+  <script>
+    const log = (msg) => { document.getElementById('log').textContent += msg + '\n'; console.log(msg); };
+    const container = document.getElementById('container');
+    let osmd;
+    
+    async function loadXML(url) {
+      if (osmd) { osmd.close(); osmd = null; }
+      log('Loading: ' + url);
+      try {
+        osmd = new OpenSheetMusicDisplay(container, { autoResize: true, backend: 'svg' });
+        const resp = await fetch(url);
+        const xml = await resp.text();
+        log('XML size: ' + xml.length);
+        await osmd.load(xml);
+        await osmd.render();
+        log('SUCCESS! Rendered ' + osmd.topPageMargin + ' pages');
+      } catch(e) {
+        log('ERROR: ' + e.message);
+        if (e.message.includes('incomplete')) log('OSMD says: sheet incomplete/cannot load');
+      }
+    }
+    
+    document.getElementById('loadMinimal').onclick = () => loadXML('/test_minimal.xml');
+    document.getElementById('loadConan').onclick = () => loadXML('/名侦探柯南.xml');
+  </script>
+</body>
+</html>

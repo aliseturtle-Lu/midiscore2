@@ -1,0 +1,10 @@
+[   53180ms] [ERROR] MusicSheetReader.CreateMusicSheet u.MusicSheetReadingException @ http://127.0.0.1:3000/assets/index-B6Ve5FJM.js:88
+[   53180ms] [ERROR] Error rendering score: Error: given music sheet was incomplete or could not be loaded.
+    at V.load (http://127.0.0.1:3000/assets/index-B6Ve5FJM.js:94:198974)
+    at http://127.0.0.1:3000/assets/index-B6Ve5FJM.js:159:1007
+    at http://127.0.0.1:3000/assets/index-B6Ve5FJM.js:159:1162
+    at Eo (http://127.0.0.1:3000/assets/index-B6Ve5FJM.js:40:24283)
+    at Kn (http://127.0.0.1:3000/assets/index-B6Ve5FJM.js:40:42409)
+    at http://127.0.0.1:3000/assets/index-B6Ve5FJM.js:40:40726
+    at v (http://127.0.0.1:3000/assets/index-B6Ve5FJM.js:25:1552)
+    at MessagePort.R (http://127.0.0.1:3000/assets/index-B6Ve5FJM.js:25:1911) @ http://127.0.0.1:3000/assets/index-B6Ve5FJM.js:158

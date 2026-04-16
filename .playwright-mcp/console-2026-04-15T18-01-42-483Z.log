@@ -1,0 +1,14 @@
+[     127ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4173/favicon.ico:0
+[    6272ms] [LOG] [App] Starting MIDI conversion for: test_plum.mid size: 2237 @ http://localhost:4173/assets/index-BmL5yGiw.js:47
+[    6273ms] [LOG] [App] ArrayBuffer size: 2237 @ http://localhost:4173/assets/index-BmL5yGiw.js:47
+[    6277ms] [LOG] [App] Conversion complete, XML length: 67411 @ http://localhost:4173/assets/index-BmL5yGiw.js:47
+[    6278ms] [LOG] [ScoreRenderer] Creating OSMD instance... @ http://localhost:4173/assets/index-BmL5yGiw.js:47
+[    6280ms] [LOG] [ScoreRenderer] OSMD instance created: true @ http://localhost:4173/assets/index-BmL5yGiw.js:47
+[    6280ms] [LOG] [ScoreRenderer] Received musicXml length: 67411 @ http://localhost:4173/assets/index-BmL5yGiw.js:47
+[    6280ms] [LOG] [ScoreRenderer] musicXml preview: <?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/DTD/partwise.dtd">
+<score-partwise version="4.0">
+  <work><work-title>MIDI Conversion</work-title></work>
+  <identification><creator type="composer">MIDI Conv @ http://localhost:4173/assets/index-BmL5yGiw.js:47
+[    6326ms] [LOG] [ScoreRenderer] OSMD load successful @ http://localhost:4173/assets/index-BmL5yGiw.js:47
+[    6513ms] [LOG] [ScoreRenderer] OSMD render successful @ http://localhost:4173/assets/index-BmL5yGiw.js:47

@@ -1,0 +1,22 @@
+[     219ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-EDXUL3US.js?v=10a427d4:21550
+[    5858ms] [LOG] [App] Starting MIDI conversion for: test_plum.mid size: 2237 @ http://localhost:5173/src/App.tsx:136
+[    5860ms] [LOG] [App] ArrayBuffer size: 2237 @ http://localhost:5173/src/App.tsx:138
+[    5863ms] [LOG] [App] Conversion complete, XML length: 67411 @ http://localhost:5173/src/App.tsx:140
+[    5865ms] [LOG] [ScoreRenderer] Creating OSMD instance... @ http://localhost:5173/src/components/ScoreRenderer.tsx:35
+[    5868ms] [LOG] [ScoreRenderer] OSMD instance created: true @ http://localhost:5173/src/components/ScoreRenderer.tsx:45
+[    5868ms] [LOG] [ScoreRenderer] Received musicXml length: 67411 @ http://localhost:5173/src/components/ScoreRenderer.tsx:46
+[    5869ms] [LOG] [ScoreRenderer] musicXml preview: <?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/DTD/partwise.dtd">
+<score-partwise version="4.0">
+  <work><work-title>MIDI Conversion</work-title></work>
+  <identification><creator type="composer">MIDI Conv @ http://localhost:5173/src/components/ScoreRenderer.tsx:47
+[    5914ms] [LOG] [ScoreRenderer] OSMD load successful @ http://localhost:5173/src/components/ScoreRenderer.tsx:49
+[    6109ms] [LOG] [ScoreRenderer] OSMD render successful @ http://localhost:5173/src/components/ScoreRenderer.tsx:51
+[   48415ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:559
+[   48416ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:0
+[   49419ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:0
+[   50422ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:0
+[   51428ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:0
+[   52432ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:0
+[   53436ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:0
+[   54440ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:0

@@ -1,0 +1,2 @@
+[    8894ms] [LOG] Loading: /test_minimal.xml @ http://127.0.0.1:3000/test_page.html:13
+[    8894ms] [LOG] ERROR: OpenSheetMusicDisplay is not defined @ http://127.0.0.1:3000/test_page.html:13

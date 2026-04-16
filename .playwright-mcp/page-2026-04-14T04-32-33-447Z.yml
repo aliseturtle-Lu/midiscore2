@@ -1,0 +1,4 @@
+- generic [active] [ref=e1]:
+  - heading "OSMD Test" [level=1] [ref=e2]
+  - button "Load Minimal XML" [ref=e3]
+  - button "Load Conan XML" [ref=e4]

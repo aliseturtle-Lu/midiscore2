@@ -1,0 +1,12 @@
+- generic [ref=e3]:
+  - heading "MIDI Sheet Music Viewer" [level=1] [ref=e4]
+  - generic [ref=e5]:
+    - paragraph [ref=e6]: Drag & drop MIDI file here
+    - button "Upload MIDI" [ref=e7]
+    - button "Load Test XML" [ref=e8]
+    - button "Load Ours" [ref=e9]
+    - button "Load Minimal2" [ref=e10]
+    - button "Load No DTD" [ref=e11]
+    - button "Load Conan XML" [ref=e12]
+    - button "Load MusicXML 3.1" [ref=e13]
+    - button "Load First Track Only" [ref=e14]

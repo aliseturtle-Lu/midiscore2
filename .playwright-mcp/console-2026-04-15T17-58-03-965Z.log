@@ -1,0 +1,22 @@
+[      42ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-EDXUL3US.js?v=10a427d4:21550
+[    5316ms] [LOG] [App] Starting MIDI conversion for: test_plum.mid size: 2237 @ http://localhost:5173/src/App.tsx?t=1776275876887:136
+[    5316ms] [LOG] [App] ArrayBuffer size: 2237 @ http://localhost:5173/src/App.tsx?t=1776275876887:138
+[    5319ms] [LOG] [App] Conversion complete, XML length: 67411 @ http://localhost:5173/src/App.tsx?t=1776275876887:140
+[    5320ms] [LOG] [ScoreRenderer] Creating OSMD instance... @ http://localhost:5173/src/components/ScoreRenderer.tsx:35
+[    5322ms] [LOG] [ScoreRenderer] OSMD instance created: true @ http://localhost:5173/src/components/ScoreRenderer.tsx:45
+[    5322ms] [LOG] [ScoreRenderer] Received musicXml length: 67411 @ http://localhost:5173/src/components/ScoreRenderer.tsx:46
+[    5322ms] [LOG] [ScoreRenderer] musicXml preview: <?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/DTD/partwise.dtd">
+<score-partwise version="4.0">
+  <work><work-title>MIDI Conversion</work-title></work>
+  <identification><creator type="composer">MIDI Conv @ http://localhost:5173/src/components/ScoreRenderer.tsx:47
+[    5359ms] [LOG] [ScoreRenderer] OSMD load successful @ http://localhost:5173/src/components/ScoreRenderer.tsx:49
+[    5577ms] [LOG] [ScoreRenderer] OSMD render successful @ http://localhost:5173/src/components/ScoreRenderer.tsx:51
+[   24953ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:559
+[   24955ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:0
+[   25959ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:0
+[   27172ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-EDXUL3US.js?v=10a427d4:21550
+[  145053ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:559
+[  145055ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:0
+[  146059ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:0
+[  147063ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:0

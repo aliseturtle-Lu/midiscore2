@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OSMD Debug Test</title>
+    <script src="opensheetmusicdisplay.min.js"></script>
+</head>
+<body>
+    <h1>OSMD Debug Test</h1>
+    <div id="container" style="width: 100%; height: 400px;"></div>
+    <pre id="result"></pre>
+
+    <script>
+        const container = document.getElementById('container');
+        const result = document.getElementById('result');
+
+        function log(msg) {
+            console.log(msg);
+            result.textContent += msg + '\n';
+        }
+
+        async function test() {
+            try {
+                log('Checking OSMD version...');
+                log('OSMD keys: ' + Object.keys(opensheetmusicdisplay).join(', '));
+                
+                log('Creating OSMD instance...');
+                const osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay(container, {
+                    autoResize: true,
+                    backend: 'svg',
+                    drawTitle: true,
+                    drawComposer: true,
+                });
+                
+                log('OSMD instance created');
+
+                // Check what load accepts
+                log('Testing load method...');
+                
+                // Try loading a string directly
+                const simpleXml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/DTD/partwise.dtd">
+<score-partwise version="4.0">
+  <work><work-title>Test</work-title></work>
+  <identification><creator type="composer">Test</creator></identification>
+  <part-list><score-part id="P1"><part-name>Part 1</part-name></score-part></part-list>
+  <parts>
+    <part id="P1">
+      <measure number="1">
+        <attributes>
+          <divisions>1</divisions>
+          <key><fifths>0</fifths></key>
+          <time><beats>4</beats><beat-type>4</beat-type></time>
+          <clef><sign>G</sign><line>2</line></clef>
+        </attributes>
+        <note><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><type>whole</type></note>
+      </measure>
+    </part>
+  </parts>
+</score-partwise>`;
+
+                log('Loading simple XML string...');
+                await osmd.load(simpleXml);
+                log('Loaded!');
+
+                log('Rendering...');
+                await osmd.render();
+                log('SUCCESS - Rendered!');
+                
+            } catch (e) {
+                log('ERROR: ' + e.message);
+                log('Stack: ' + (e.stack || 'no stack').split('\n').slice(0, 5).join('\n'));
+            }
+        }
+
+        test();
+    </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OSMD Direct Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        #container { width: 100%; height: 800px; border: 1px solid #ccc; }
+        #status { margin: 10px 0; padding: 10px; background: #f0f0f0; }
+        .error { color: red; background: #ffe0e0; }
+        .success { color: green; background: #e0ffe0; }
+        pre { background: #f5f5f5; padding: 10px; overflow-x: auto; max-height: 300px; }
+    </style>
+</head>
+<body>
+    <h1>OSMD Direct Test</h1>
+    <div id="status">Loading...</div>
+    <button onclick="loadTestMinimal()">Load test_minimal.xml</button>
+    <button onclick="loadOurs()">Load test_ours.xml</button>
+    <button onclick="loadDebugFixed()">Load test_debug_fixed.xml</button>
+    <div id="container"></div>
+    <h3>Console Output:</h3>
+    <pre id="log"></pre>
+
+    <script src="opensheetmusicdisplay.min.js"></script>
+    <script>
+        const statusEl = document.getElementById('status');
+        const logEl = document.getElementById('log');
+        const container = document.getElementById('container');
+        let osmd = null;
+
+        function log(msg) {
+            console.log(msg);
+            logEl.textContent += msg + '\n';
+        }
+
+        async function loadXml(xmlUrl, name) {
+            try {
+                log(`\n=== Loading ${name} ===`);
+                statusEl.textContent = `Loading ${name}...`;
+                statusEl.className = '';
+
+                // Clear container
+                container.innerHTML = '';
+
+                // Fetch XML
+                const resp = await fetch(xmlUrl);
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const xml = await resp.text();
+                log(`Fetched ${xml.length} characters`);
+
+                // Create OSMD
+                if (!window.opensheetmusicdisplay) {
+                    throw new Error('OSMD not loaded');
+                }
+
+                log('Creating OSMD instance...');
+                osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(container, {
+                    autoResize: true,
+                    backend: 'svg',
+                    drawTitle: false,
+                    drawComposer: false,
+                    drawCredits: false,
+                });
+
+                log('Loading XML...');
+                await osmd.load(xml);
+                log('Renderering...');
+                await osmd.render();
+                log('Done!');
+
+                // Count rendered elements
+                const svgCount = container.querySelectorAll('svg').length;
+                const noteCount = container.querySelectorAll('[class*="note"]').length;
+                log(`Rendered: ${svgCount} SVGs, ${noteCount} note elements`);
+
+                statusEl.textContent = `✓ Loaded ${name} successfully`;
+                statusEl.className = 'success';
+
+            } catch (e) {
+                log(`ERROR: ${e.message}`);
+                log(e.stack);
+                statusEl.textContent = `✗ Error: ${e.message}`;
+                statusEl.className = 'error';
+            }
+        }
+
+        function loadTestMinimal() {
+            loadXml('/test_minimal.xml', 'test_minimal.xml (working)');
+        }
+
+        function loadOurs() {
+            loadXml('/test_ours.xml', 'test_ours.xml');
+        }
+
+        function loadDebugFixed() {
+            loadXml('/test_debug_fixed.xml', 'test_debug_fixed.xml');
+        }
+
+        // Auto-load test_minimal on start
+        window.onload = () => loadTestMinimal();
+    </script>
+</body>
+</html>
