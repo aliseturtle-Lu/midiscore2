@@ -52,6 +52,26 @@ function isBeamedNote(noteType: string, dots: number): boolean {
 }
 
 /**
+ * Quantize a tick duration to the nearest snap grid point.
+ * Only snaps when the deviation is within 2% of the snap grid (tight tolerance),
+ * to handle MIDI timing imprecision without distorting genuinely non-grid durations.
+ *
+ * @param ticks     Raw tick duration from MIDI
+ * @param divisions Ticks per quarter note (PPQ)
+ * @param snapGrid  Snap resolution in ticks; defaults to divisions/8 (eighth-note grid)
+ * @returns         Quantized tick count, or the original value if outside tolerance
+ */
+function quantizeTicks(ticks: number, divisions: number, snapGrid?: number): number {
+  const grid = snapGrid ?? Math.round(divisions / 8);
+  if (grid <= 0) return ticks;
+
+  const quantized = Math.round(ticks / grid) * grid;
+  const tolerance = grid * 0.02;
+
+  return Math.abs(ticks - quantized) <= tolerance ? quantized : ticks;
+}
+
+/**
  * Decompose a tick duration into a sequence of NoteSegments.
  * Uses dotted notes (1 dot = 1.5×, 2 dots = 1.75×) and multiple tied values
  * to exactly represent arbitrary durations.
@@ -62,6 +82,7 @@ function isBeamedNote(noteType: string, dots: number): boolean {
 function decomposeTicks(ticks: number, divisions: number): NoteSegment[] {
   const quarterTicks = divisions; // ticks per quarter note
   const result: NoteSegment[] = [];
+  ticks = quantizeTicks(ticks, divisions);
   let remaining = Math.round(ticks);
 
   // Standard durations for rounding (ticks with at most 2 dots, no ties needed)
